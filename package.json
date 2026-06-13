@@ -1,0 +1,44 @@
+﻿{
+  "name": "flowcred",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Payment-protected vault for digital resources on Stellar, using HTTP 402 + the x402 protocol",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "pnpm --filter @flowcred/server dev",
+    "dev:web": "pnpm --filter @flowcred/web dev",
+    "build:registry-client": "pnpm --filter @flowcred/registry-client build",
+    "build:server": "pnpm run build:registry-client && pnpm --filter @flowcred/server build",
+    "db:generate": "pnpm --filter @flowcred/server db:generate",
+    "db:migrate": "pnpm --filter @flowcred/server db:migrate",
+    "generate-wallet": "pnpm --filter @flowcred/server generate-wallet",
+    "contract:build": "stellar contract build --manifest-path contract/Cargo.toml",
+    "contract:test": "cargo test --manifest-path contract/Cargo.toml",
+    "contract:bindings": "node scripts/generate-bindings.mjs",
+    "lint": "pnpm exec eslint \"server/src/**/*.{ts,tsx}\" \"web/src/**/*.{ts,tsx}\" \"packages/**/*.{ts,tsx}\" \"mcp/src/**/*.{ts,tsx}\"",
+    "format:check": "pnpm exec prettier --check \"server/**/*.{ts,tsx,js,json,md}\" \"web/**/*.{ts,tsx,js,json,md}\" \"packages/**/*.{ts,tsx,js,json,md}\" \"mcp/**/*.{ts,tsx,js,json,md}\"",
+    "test": "pnpm run build:registry-client && pnpm --filter @flowcred/server test"
+  },
+  "devDependencies": {
+    "@types/supertest": "^6.0.2",
+    "@typescript-eslint/eslint-plugin": "^6.20.0",
+    "@typescript-eslint/parser": "^6.20.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.8.3",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "x402",
+    "stellar",
+    "soroban",
+    "marketplace",
+    "ai-agents",
+    "micropayments"
+  ],
+  "license": "MIT"
+}
